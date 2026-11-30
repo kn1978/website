@@ -6,7 +6,7 @@
 
 **Swap placeholders for your photos:**
 1. Add images as `portfolio/<category>/<album>/01.webp ... 12.webp` (categories: weddings, events, birthdays, interiors; albums: album-1, album-2). Keep 10-15 per album.
-2. In `js/portfolioData.js` set `const USE_LOCAL = true;` and adjust `COUNT`.
+2. In `portfolioData.js` set `const USE_LOCAL = true;` and adjust `COUNT`.
 3. To change titles, cities or descriptions, edit the `ALBUMS` array in the same file.
 
 The placeholder pool reuses a few Unsplash images, so repeats are expected until you add real photos.

@@ -171,7 +171,7 @@ const imgs = path => LOCAL[path]
   ? Array.from({length: LOCAL[path]}, (_, i) => `./portfolio/${path}/${String(i+1).padStart(2,"0")}.webp`)
   : Array.from({length: 12}, (_, i) => U(POOLS[path][i % POOLS[path].length]) + `&sig=${i}`);
 const ALBUMS = [
- {cat:"Weddings", path:"weddings/album-1", title:"Traditional South Indian Wedding", city:"Kerala / Chennai", desc:"Rituals, candid emotions and vibrant silks."},
+ {cat:"Weddings", path:"weddings/album-1", title:"POOJA & HARI", city:"Kerala / Chennai", desc:"Rituals, candid emotions and vibrant silks."},
  {cat:"Weddings", path:"weddings/album-2", title:"VIDYA & MANU", city:"Bengaluru / Hyderabad", desc:"Golden hour portraits and reception grandeur."},
  {cat:"Events", path:"events/album-1", title:"Corporate Gala & Leadership Summit", city:"Bengaluru / Hyderabad", desc:"Keynotes, networking and stage moments."},
  {cat:"Events", path:"events/album-2", title:"Cultural & Milestone Celebration", city:"Kerala", desc:"Social gatherings told through faces and details."},

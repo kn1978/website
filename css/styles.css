@@ -10,7 +10,7 @@ img{max-width:100%;display:block}.wrap{max-width:1200px;margin:auto;padding:0 20
 .wa{border-color:var(--wa);color:#4be083}.wa:hover{background:var(--wa);color:#fff}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 header{position:sticky;top:0;z-index:50;background:#0f1012b3;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:20px;height:68px}.logo{font:600 1.4rem "Cormorant Garamond",serif;margin-right:auto}
+.nav{display:flex;align-items:center;gap:20px;height:68px}.logo{font:600 1.4rem "Cormorant Garamond",serif;margin-right:auto;display:flex;align-items:center;gap:10px}.logo img{height:44px;width:auto}@media(max-width:520px){.logo span{display:none}}
 .nav a.l{font-size:.9rem;color:var(--mute)}.nav a.l:hover{color:var(--ink)}
 .hero{min-height:88vh;display:grid;align-items:end;position:relative;overflow:hidden;padding:0}
 .hero .bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=75") center/cover;animation:zoom 24s ease-out forwards}

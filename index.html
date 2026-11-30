@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<script>if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bokeh Frames Photography | Wedding, Event & Interior Photographer in Bengaluru, Kerala, Chennai, Hyderabad</title>
 <meta name="description" content="Bespoke wedding, event, birthday and interior photography across Bengaluru, Kerala, Chennai and Hyderabad. Check availability today.">
@@ -8,7 +9,7 @@
 <link rel="icon" type="image/png" href="./public/favicon.png"><link rel="apple-touch-icon" href="./public/favicon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bokeh Frames Photography">
 <meta property="og:title" content="Bokeh Frames Photography | Framing Stories That Outlive the Moment">
-<meta property="og:description" content="Wedding, event, birthday and interior photography led across Bengaluru, Kerala, Chennai and Hyderabad.">
+<meta property="og:description" content="Wedding, event, birthday and interior photography across Bengaluru, Kerala, Chennai and Hyderabad.">
 <meta property="og:url" content="https://bokehframesphotography.com/"><meta property="og:image" content="https://bokehframesphotography.com/public/social.png"><meta property="og:image:alt" content="Bokeh Frames Photography"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bokeh Frames Photography | Framing Stories That Outlive the Moment">
 <meta name="twitter:description" content="Wedding, event, birthday and interior photography across Bengaluru, Kerala, Chennai and Hyderabad."><meta name="twitter:image" content="https://bokehframesphotography.com/public/social.png">
@@ -98,7 +99,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(40px + env(safe-area
 <main id="top">
 <section class="hero"><div class="bg" role="img" aria-label="Wedding couple at golden hour"></div><div class="wrap">
 <h1>Framing Stories That Outlive the Moment.</h1>
-<p>Bespoke wedding, event, birthday, and architectural interior photography led across Bengaluru, Kerala, Chennai, and Hyderabad.</p>
+<p>Bespoke wedding, event, birthday, and architectural interior photography across Bengaluru, Kerala, Chennai, and Hyderabad.</p>
 <div class="cta"><a class="btn gold" href="#contact">Get a Custom Quote</a><a class="btn wa" data-wa="Hi Bokeh Frames, I'd like a custom quote for a shoot." target="_blank" rel="noopener">Chat on WhatsApp</a></div>
 <div class="cov"><span>Bengaluru</span><span>Kerala</span><span>Chennai</span><span>Hyderabad</span></div></div></section>
 
@@ -217,11 +218,13 @@ $("#tabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;
 // Auto-detect real photos in ./portfolio/<category>/<album>/NN.webp (01-15, gaps allowed; then tries jpg). Falls back to placeholders.
 const bust="?v="+Math.floor(Date.now()/600000);
 const probe=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=s});
+const dbg=(p,t)=>{console.info('[photos]',p,t);if(!/[?&]debug/.test(location.search))return;let b=document.getElementById('dbg');if(!b){b=document.createElement('pre');b.id='dbg';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:999;margin:0;padding:10px;background:#000d;color:#9f9;font:12px/1.5 monospace;max-width:94vw;white-space:pre-wrap';document.body.appendChild(b)}b.textContent+=p+': '+t+'\n'};
 async function findLocal(a){const base=`./portfolio/${a.path}/`,n=i=>String(i).padStart(2,"0");let found=[];
  for(const e of["webp","jpg"]){
   const ok=await Promise.all(Array.from({length:15},(_,i)=>probe(`${base}${n(i+1)}.${e}${bust}`)));
   found=ok.map((v,i)=>v&&`${base}${n(i+1)}.${e}${bust}`).filter(Boolean);if(found.length)break}
  if(found.length)a.images=found;
+ dbg(a.path,found.length?`${found.length} found, first: ${found[0]}`:`none found, looked for ${base}01.webp`);
  const c=document.querySelector(`.album[data-id="${a.id}"]`);c.querySelector("img").src=a.images[0];c.querySelector("small").textContent=`${a.city}, ${a.images.length} photos`}
 ALBUMS.forEach(findLocal);
 

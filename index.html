@@ -14,7 +14,74 @@
 <meta name="twitter:description" content="Wedding, event, birthday and interior photography across Bengaluru, Kerala, Chennai and Hyderabad."><meta name="twitter:image" content="https://bokehframesphotography.com/public/social.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
+<style>
+:root{--bg:#0F1012;--card:#181A1E;--line:#2A2D34;--ink:#F4F2EE;--mute:#9EA3AE;--gold:#C89B3C;--gold2:#E2BE53;--wa:#1FAF54;--r:6px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,7vw,5.2rem)}h2{font-size:clamp(2rem,4vw,3rem)}a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}.wrap{max-width:1200px;margin:auto;padding:0 20px}section{padding:88px 0}
+.mute{color:var(--mute)}
+.btn{display:inline-block;padding:12px 22px;border-radius:var(--r);border:1px solid var(--gold);cursor:pointer;font:600 .92rem "Plus Jakarta Sans",sans-serif;transition:.25s;background:none;color:var(--ink)}
+.btn:active{transform:scale(.97)}.gold{background:var(--gold);color:#111}.gold:hover{background:var(--gold2);box-shadow:0 0 22px #c89b3c66}
+.wa{border-color:var(--wa);color:#4be083}.wa:hover{background:var(--wa);color:#fff}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+header{position:sticky;top:0;z-index:50;background:#0f1012b3;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}.logo{font:600 1.4rem "Cormorant Garamond",serif;margin-right:auto;display:flex;align-items:center;gap:10px}.logo img{height:44px;width:auto}@media(max-width:520px){.logo span{display:none}}
+.nav a.l{font-size:.9rem;color:var(--mute)}.nav a.l:hover{color:var(--ink)}
+.hero{min-height:88vh;display:grid;align-items:end;position:relative;overflow:hidden;padding:0}
+.hero .bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=75") center/cover;animation:zoom 24s ease-out forwards}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 8%,#0f1012aa 55%,#0f101266)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:64px}.hero p{max-width:56ch;font-size:1.1rem;color:#d9d6d0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tab{padding:8px 18px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--mute);cursor:pointer;font:inherit;transition:.25s}
+.tab.on{border-color:var(--gold);color:var(--gold2)}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.album{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;font:inherit}
+.album.hide{display:none}.album .im{aspect-ratio:4/5;overflow:hidden}.album img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.album:hover img{transform:scale(1.03)}.album div.t{padding:16px}.album h3{font-size:1.4rem;margin:0}.album small{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:block}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.slider{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.slider .card{min-width:min(340px,85%);scroll-snap-align:start}
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}.stack{display:grid;gap:14px;align-content:start}
+form{display:grid;gap:14px}label{font-size:.85rem;color:var(--mute);display:grid;gap:6px}
+input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:12px;font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}.err{border-color:#d9534f!important}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}#msg{min-height:1.4em;color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:48px 0 100px;color:var(--mute);font-size:.9rem}
+.fgrid{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}.fgrid a{display:block}
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--wa);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 6px 24px #0008}
+.fab:hover:after{content:"Chat with Kannan";position:absolute;right:66px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:var(--r);font-size:.8rem;white-space:nowrap}
+.bar{display:none}
+.modal{position:fixed;inset:0;z-index:100;background:#0f1012f2;overflow:auto;display:none;padding:28px 20px}.modal.open{display:block}
+.mhead{max-width:1200px;margin:0 auto 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-right:40px}
+.masonry{max-width:1200px;margin:auto;columns:3 240px;column-gap:12px}
+.masonry img{width:100%;margin-bottom:12px;border-radius:4px;cursor:zoom-in;transition:transform .5s}.masonry img:hover{transform:scale(1.03)}
+.x{position:fixed;top:14px;right:18px;z-index:140;font-size:30px;background:none;border:0;color:var(--ink);cursor:pointer}
+.viewer{position:fixed;inset:0;z-index:130;background:#000;display:none;place-items:center}.viewer.open{display:grid}
+.viewer img{max-height:94vh;max-width:96vw;object-fit:contain}
+.nv{position:absolute;top:50%;font-size:40px;background:none;border:0;color:#fff;cursor:pointer;padding:12px}
+.reveal{opacity:0;transform:translateY(18px);transition:.8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.nav a.l,.nav .ig{display:none}.about,.book{grid-template-columns:1fr}.fab{display:none}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--card);border-top:1px solid var(--line)}
+.bar a{padding:14px;text-align:center;font-weight:600;font-size:.9rem}.bar a+a{border-left:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.bf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}.bf-head h2{margin-bottom:.2em}
+.bf-rating{display:flex;align-items:center;gap:10px;color:var(--mute)}.bf-score{font:600 1.7rem "Cormorant Garamond",serif;color:var(--ink)}.bf-stars{color:var(--gold);letter-spacing:2px}
+.bf-actions{display:flex;gap:12px;align-items:center}
+.bf-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;transition:.25s}.bf-arrow:hover{border-color:var(--gold);color:var(--gold2)}
+.bf-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.bf-track::-webkit-scrollbar{display:none}
+.bf-card{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.bf-card p{margin:0;font-size:.95rem;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.bf-who{display:flex;align-items:center;gap:10px;margin-top:auto}.bf-who img{width:38px;height:38px;border-radius:50%;object-fit:cover}.bf-who small{color:var(--mute)}
+@media(max-width:900px){.bf-card{flex-basis:calc((100% - 18px)/2)}}@media(max-width:600px){.bf-card{flex-basis:100%}}
+
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://schema.org/PhotographyBusiness","name":"Bokeh Frames Photography","url":"https://bokehframesphotography.com","logo":"https://bokehframesphotography.com/public/logo.png","image":"https://bokehframesphotography.com/public/social.png","telephone":"+919961882807","founder":{"@type":"Person","name":"Shri. Kannan Narayanan"},"sameAs":["https://www.instagram.com/bokeh_frames.photography/"],"hasMap":"https://maps.app.goo.gl/xnp92qKq2yYwovy96","areaServed":["Bengaluru","Kerala","Chennai","Hyderabad"]}</script>
 </head><body>
 <header><div class="wrap nav"><a class="logo" href="#top"><img src="./public/logo.png" alt="Bokeh Frames Photography logo" height="44"><span>Bokeh Frames Photography</span></a>
@@ -76,5 +143,101 @@
 <div class="mhead"><div><h2 id="mtitle" style="margin:0"></h2><span class="mute" id="mmeta"></span></div><div class="cta" style="margin:0"><button class="btn gold" id="mbook">Book a Similar Shoot</button><a class="btn wa" id="mwa" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
 <div class="masonry" id="mgrid"></div></div>
 <div class="viewer" id="viewer"><button class="x" id="vclose" aria-label="Close">×</button><button class="nv" id="vprev" style="left:8px" aria-label="Previous">‹</button><img id="vimg" alt=""><button class="nv" id="vnext" style="right:8px" aria-label="Next">›</button></div>
-<script src="./portfolioData.js"></script><script src="./reviews.js"></script><script src="./app.js"></script><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
+<script>
+// Edit this file only to change albums.
+// LOCAL lists albums whose real photos are uploaded: "category/album": number of photos (10-15). Others keep placeholders.
+const LOCAL = {}; // e.g. {"weddings/album-1": 12}
+const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=75`;
+const POOLS = {
+  "weddings/album-1": ["1519741497674-611481863552","1511795409834-ef04bbd61622","1519167758481-83f550bb49b3","1464366400600-7168b8af9bc3"],
+  "weddings/album-2": ["1464366400600-7168b8af9bc3","1519741497674-611481863552","1511795409834-ef04bbd61622","1519167758481-83f550bb49b3"],
+  "events/album-1": ["1511578314322-379afb476865","1492684223066-81342ee5ff30","1527529482837-4698179dc6ce"],
+  "events/album-2": ["1492684223066-81342ee5ff30","1527529482837-4698179dc6ce","1511578314322-379afb476865"],
+  "birthdays/album-1": ["1530103862676-de8c9debad1d","1558636508-e0db3814bd1d","1513151233558-d860c5398176"],
+  "birthdays/album-2": ["1513151233558-d860c5398176","1530103862676-de8c9debad1d","1558636508-e0db3814bd1d"],
+  "interiors/album-1": ["1600585154340-be6161a56a0c","1586023492125-27b2c045efd7","1600607687939-ce8a6c25118c","1505691938895-1758d7feb511"],
+  "interiors/album-2": ["1497366216548-37526070297c","1524758631624-e2822e304c36","1497366216548-37526070297c"]
+};
+const imgs = path => LOCAL[path]
+  ? Array.from({length: LOCAL[path]}, (_, i) => `./portfolio/${path}/${String(i+1).padStart(2,"0")}.webp`)
+  : Array.from({length: 12}, (_, i) => U(POOLS[path][i % POOLS[path].length]) + `&sig=${i}`);
+const ALBUMS = [
+ {cat:"Weddings", path:"weddings/album-1", title:"Traditional South Indian Wedding", city:"Kerala / Chennai", desc:"Rituals, candid emotions and vibrant silks."},
+ {cat:"Weddings", path:"weddings/album-2", title:"Contemporary Destination Wedding", city:"Bengaluru / Hyderabad", desc:"Golden hour portraits and reception grandeur."},
+ {cat:"Events", path:"events/album-1", title:"Corporate Gala & Leadership Summit", city:"Bengaluru / Hyderabad", desc:"Keynotes, networking and stage moments."},
+ {cat:"Events", path:"events/album-2", title:"Cultural & Milestone Celebration", city:"Kerala", desc:"Social gatherings told through faces and details."},
+ {cat:"Birthdays", path:"birthdays/album-1", title:"Intimate First Birthday & Family Portraits", city:"Chennai", desc:"Small hands, big joy."},
+ {cat:"Birthdays", path:"birthdays/album-2", title:"Thematic Milestone Celebration", city:"Bengaluru", desc:"Candid laughter and decor details."},
+ {cat:"Interiors", path:"interiors/album-1", title:"Luxury Residential Villa", city:"Bengaluru", desc:"Warm natural light and architectural symmetry."},
+ {cat:"Interiors", path:"interiors/album-2", title:"Modern Corporate Workspace", city:"Hyderabad", desc:"Commercial interiors in calibrated wide angles."}
+].map(a=>({...a, id:a.path.replace("/","-"), images: imgs(a.path)}));
+
+</script><script>
+// Google reviews via Featurable. Paste your widget ID below (featurable.com > Embed > API).
+(()=>{const ID="YOUR_FEATURABLE_WIDGET_ID";
+const $=s=>document.querySelector(s),track=$("#bf-track"),msg=$("#bf-msg"),arrows=$("#bf-arrows");
+const link=' <a href="https://maps.app.goo.gl/xnp92qKq2yYwovy96" target="_blank" rel="noopener" style="text-decoration:underline">Read our reviews on Google</a>.';
+const note=t=>{msg.hidden=false;msg.innerHTML=t+link;arrows.hidden=true};
+if(ID.startsWith("YOUR_"))return note("Client reviews will appear here soon.");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stars=r=>typeof r==="number"?r:({FIVE:5,FOUR:4,THREE:3,TWO:2,ONE:1})[String(r).toUpperCase()]||+r||0;
+fetch("https://featurable.com/api/v1/widgets/"+ID).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ const list=(d.reviews||[]).filter(r=>stars(r.starRating)===5&&r.comment&&r.comment.trim());
+ if(d.averageRating){const b=$("#bf-rating");b.hidden=false;b.querySelector(".bf-score").textContent=Number(d.averageRating).toFixed(1);b.querySelector(".bf-count").textContent=d.totalReviewCount+" Google reviews"}
+ if(!list.length)return note("No written 5-star reviews to show yet.");
+ track.innerHTML=list.map(r=>{const p=r.reviewer||{},n=p.displayName||"Google user",dt=r.createTime?new Date(r.createTime).toLocaleDateString("en-IN",{month:"short",year:"numeric"}):"";
+  return `<article class="bf-card"><span class="bf-stars" aria-label="5 stars">★★★★★</span><p>${esc(r.comment)}</p><div class="bf-who">${p.profilePhotoUrl?`<img src="${esc(p.profilePhotoUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<div><b>${esc(n)}</b><br><small>${esc(dt)}</small></div></div></article>`}).join("");
+ const go=k=>track.scrollBy({left:k*track.clientWidth,behavior:"smooth"});
+ $("#bf-prev").onclick=()=>go(-1);$("#bf-next").onclick=()=>go(1);
+}).catch(()=>note("Reviews are temporarily unavailable."));
+})();
+
+</script><script>
+const WA="919961882807";
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const $ = s=>document.querySelector(s);
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
+
+const grid=$("#albums");
+grid.innerHTML=ALBUMS.map(a=>`<button class="album" data-id="${a.id}" data-cat="${a.cat}"><div class="im"><img loading="lazy" src="${a.images[0]}" alt="${a.title}"></div><div class="t"><h3>${a.title}</h3><small>${a.cat} · ${a.city} · ${a.images.length} photos</small><p class="mute">${a.desc}</p></div></button>`).join("");
+$("#tabs").innerHTML=["All","Weddings","Events","Birthdays","Interiors"].map((c,i)=>`<button class="tab${i?"":" on"}" data-c="${c}">${c}</button>`).join("");
+$("#tabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t===e.target));
+ document.querySelectorAll(".album").forEach(a=>a.classList.toggle("hide",c!=="All"&&a.dataset.cat!==c))};
+
+const modal=$("#modal"), viewer=$("#viewer"); let cur=null, idx=0;
+grid.onclick=e=>{const b=e.target.closest(".album");if(!b)return;cur=ALBUMS.find(a=>a.id===b.dataset.id);
+ $("#mtitle").textContent=cur.title;$("#mmeta").textContent=cur.city;
+ $("#mgrid").innerHTML=cur.images.map((s,i)=>`<img loading="lazy" src="${s}" data-i="${i}" alt="${cur.title} photo ${i+1}">`).join("");
+ $("#mwa").href=wa(`Hi Kannan, I loved your ${cur.title} gallery and would like to check availability.`);
+ modal.classList.add("open");document.body.style.overflow="hidden"};
+const closeModal=()=>{modal.classList.remove("open");document.body.style.overflow=""};
+$("#mclose").onclick=closeModal;
+$("#mbook").onclick=()=>{closeModal();$("#cat").value=({Weddings:"Wedding",Events:"Event",Birthdays:"Birthday",Interiors:"Residential Interior"})[cur.cat];$("#contact").scrollIntoView()};
+const show=i=>{idx=(i+cur.images.length)%cur.images.length;$("#vimg").src=cur.images[idx]};
+$("#mgrid").onclick=e=>{if(e.target.dataset.i){show(+e.target.dataset.i);viewer.classList.add("open")}};
+$("#vprev").onclick=()=>show(idx-1);$("#vnext").onclick=()=>show(idx+1);$("#vclose").onclick=()=>viewer.classList.remove("open");
+document.addEventListener("keydown",e=>{
+ if(viewer.classList.contains("open")){if(e.key==="ArrowLeft")show(idx-1);if(e.key==="ArrowRight")show(idx+1);if(e.key==="Escape")viewer.classList.remove("open")}
+ else if(e.key==="Escape")closeModal()});
+let sx=0;viewer.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+viewer.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(idx+(d<0?1:-1))});
+
+
+const f=$("#form"), msg=$("#msg");
+const val=n=>f.elements[n].value.trim();
+$("#fwa").onclick=()=>{const t=`Hi Kannan, I'd like to book a shoot.\nName: ${val("name")||"-"}\nCategory: ${val("category")}\nCity: ${val("city")}\nDate: ${val("date")||"-"}\nNotes: ${val("notes")||"-"}`;window.open(wa(t),"_blank","noopener")};
+f.onsubmit=async e=>{e.preventDefault();let ok=true;
+ ["name","phone"].forEach(n=>{const bad=!val(n)||(n==="phone"&&val(n).replace(/\D/g,"").length<10);f.elements[n].classList.toggle("err",bad);if(bad)ok=false});
+ if(!ok){msg.textContent="Please add your name and a valid phone number.";return}
+ const b=$("#send");b.disabled=true;b.textContent="Sending…";
+ try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:new FormData(f)});const j=await r.json();
+  if(!j.success)throw 0;msg.innerHTML=`Thank you, ${val("name")}. Kannan will reply shortly. <a href="${wa("Hi Kannan, I just sent an inquiry on your website.")}" style="text-decoration:underline">Also ping us on WhatsApp for a faster response.</a>`;f.reset()}
+ catch{msg.innerHTML=`Could not send. <a href="${wa("Hi Kannan, I'd like to book a shoot.")}" style="text-decoration:underline">Send it on WhatsApp instead.</a>`}
+ b.disabled=false;b.textContent="Send inquiry"};
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+</script><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
 </body></html>

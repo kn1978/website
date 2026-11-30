@@ -1,5 +1,6 @@
-// Edit this file only to change albums. Set USE_LOCAL = true once photos exist at ./portfolio/<category>/<album>/01.webp ... 12.webp
-const USE_LOCAL = false;
+// Edit this file only to change albums.
+// LOCAL lists albums whose real photos are uploaded: "category/album": number of photos (10-15). Others keep placeholders.
+const LOCAL = {}; // e.g. {"weddings/album-1": 12}
 const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=75`;
 const POOLS = {
   "weddings/album-1": ["1519741497674-611481863552","1511795409834-ef04bbd61622","1519167758481-83f550bb49b3","1464366400600-7168b8af9bc3"],
@@ -11,10 +12,9 @@ const POOLS = {
   "interiors/album-1": ["1600585154340-be6161a56a0c","1586023492125-27b2c045efd7","1600607687939-ce8a6c25118c","1505691938895-1758d7feb511"],
   "interiors/album-2": ["1497366216548-37526070297c","1524758631624-e2822e304c36","1497366216548-37526070297c"]
 };
-const COUNT = 12; // keep each album between 10 and 15
-const imgs = path => Array.from({length: COUNT}, (_, i) => USE_LOCAL
-  ? `./portfolio/${path}/${String(i+1).padStart(2,"0")}.webp`
-  : U(POOLS[path][i % POOLS[path].length]) + `&sig=${i}`);
+const imgs = path => LOCAL[path]
+  ? Array.from({length: LOCAL[path]}, (_, i) => `./portfolio/${path}/${String(i+1).padStart(2,"0")}.webp`)
+  : Array.from({length: 12}, (_, i) => U(POOLS[path][i % POOLS[path].length]) + `&sig=${i}`);
 const ALBUMS = [
  {cat:"Weddings", path:"weddings/album-1", title:"Traditional South Indian Wedding", city:"Kerala / Chennai", desc:"Rituals, candid emotions and vibrant silks."},
  {cat:"Weddings", path:"weddings/album-2", title:"Contemporary Destination Wedding", city:"Bengaluru / Hyderabad", desc:"Golden hour portraits and reception grandeur."},
@@ -25,6 +25,3 @@ const ALBUMS = [
  {cat:"Interiors", path:"interiors/album-1", title:"Luxury Residential Villa", city:"Bengaluru", desc:"Warm natural light and architectural symmetry."},
  {cat:"Interiors", path:"interiors/album-2", title:"Modern Corporate Workspace", city:"Hyderabad", desc:"Commercial interiors in calibrated wide angles."}
 ].map(a=>({...a, id:a.path.replace("/","-"), images: imgs(a.path)}));
-// Paste real Google reviews here, one per line: {q:"review text", n:"Reviewer name", t:"Wedding in Bengaluru"},
-const TESTIMONIALS = [
-];

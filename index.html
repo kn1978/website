@@ -41,7 +41,11 @@
 <div class="card"><h3>Fast, curated delivery</h3><p class="mute">Colour-graded, high-resolution galleries on private cloud links.</p></div>
 <div class="card"><h3>Versatile mastery</h3><p class="mute">Emotional candid weddings to calibrated wide-angle interiors.</p></div></div></div></section>
 
-<section id="stories"><div class="wrap"><h2>Client stories</h2><div class="slider" id="slider"></div><p><a class="btn" href="https://maps.app.goo.gl/xnp92qKq2yYwovy96" target="_blank" rel="noopener">Read our Google reviews</a></p></div></section>
+<section id="stories"><div class="wrap">
+<div class="bf-head"><div><h2>Client stories</h2><div class="bf-rating" id="bf-rating" hidden><span class="bf-score"></span><span class="bf-stars" aria-hidden="true">★★★★★</span><span class="bf-count"></span></div></div>
+<div class="bf-actions"><span id="bf-arrows"><button class="bf-arrow" id="bf-prev" aria-label="Previous reviews">‹</button> <button class="bf-arrow" id="bf-next" aria-label="Next reviews">›</button></span>
+<a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJacsBd7kTrjsRZdhzA4IPDMY" target="_blank" rel="noopener">Write a Review ↗</a></div></div>
+<div class="bf-track" id="bf-track"></div><p class="mute" id="bf-msg" hidden></p></div></section>
 
 <section id="contact"><div class="wrap book">
 <div class="stack"><h2>Book your dates</h2><p class="mute">Tell us about your day or project. Kannan replies personally, usually within a few hours.</p>
@@ -50,7 +54,7 @@
 <a class="card" href="https://www.instagram.com/bokeh_frames.photography/" target="_blank" rel="noopener"><h3>Instagram</h3><span class="mute">@bokeh_frames.photography</span></a>
 <a class="card" href="https://maps.app.goo.gl/xnp92qKq2yYwovy96" target="_blank" rel="noopener"><h3>Studio location</h3><span class="mute">Open in Google Maps</span></a></div>
 <form id="form" class="card" novalidate>
-<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY"><input type="hidden" name="subject" value="New inquiry: Bokeh Frames website">
+<input type="hidden" name="access_key" value="533219fb-6043-4d2f-88ea-fe8ef047f359"><input type="hidden" name="from_name" value="Bokeh Frames Website"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"><input type="hidden" name="subject" value="New inquiry: Bokeh Frames website">
 <label>Full name *<input name="name" required autocomplete="name"></label>
 <div class="row"><label>Phone / WhatsApp *<input name="phone" type="tel" required autocomplete="tel"></label><label>Email<input name="email" type="email"></label></div>
 <div class="row"><label>Shoot category<select name="category" id="cat"><option>Wedding</option><option>Event</option><option>Birthday</option><option>Residential Interior</option><option>Corporate Interior</option></select></label>
@@ -58,7 +62,7 @@
 <label>Preferred date(s)<input name="date" placeholder="e.g. 14–15 Feb 2027"></label>
 <label>Vision / venue details<textarea name="notes" rows="4"></textarea></label>
 <div class="cta" style="margin:0"><button class="btn gold" id="send" type="submit">Send inquiry</button><button class="btn wa" id="fwa" type="button">Send Details via WhatsApp</button></div>
-<div id="msg" role="status" aria-live="polite"></div></form></div></section>
+<p class="mute" style="margin:0;font-size:.85rem">Planning something bigger? <a href="https://docs.google.com/forms/d/e/1FAIpQLScwsK22tuob9-Nqh9dfj2lVWjuXOZT500eGhG1ZATyGnqNWEg/viewform" target="_blank" rel="noopener" style="text-decoration:underline">Fill our detailed event brief</a>.</p><div id="msg" role="status" aria-live="polite"></div></form></div></section>
 </main>
 
 <footer><div class="wrap fgrid"><div><b style="color:var(--ink)">Bokeh Frames Photography</b><br>Led by Shri. Kannan Narayanan<br>Bengaluru • Kerala • Chennai • Hyderabad<br>© <span id="yr"></span> Bokeh Frames Photography</div>
@@ -72,5 +76,5 @@
 <div class="mhead"><div><h2 id="mtitle" style="margin:0"></h2><span class="mute" id="mmeta"></span></div><div class="cta" style="margin:0"><button class="btn gold" id="mbook">Book a Similar Shoot</button><a class="btn wa" id="mwa" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
 <div class="masonry" id="mgrid"></div></div>
 <div class="viewer" id="viewer"><button class="x" id="vclose" aria-label="Close">×</button><button class="nv" id="vprev" style="left:8px" aria-label="Previous">‹</button><img id="vimg" alt=""><button class="nv" id="vnext" style="right:8px" aria-label="Next">›</button></div>
-<script src="./portfolioData.js"></script><script src="./app.js"></script><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
+<script src="./portfolioData.js"></script><script src="./reviews.js"></script><script src="./app.js"></script><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
 </body></html>

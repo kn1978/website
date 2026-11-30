@@ -28,6 +28,7 @@ document.addEventListener("keydown",e=>{
 let sx=0;viewer.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
 viewer.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(idx+(d<0?1:-1))});
 
+if(!TESTIMONIALS.length)$("#slider").style.display="none";
 $("#slider").innerHTML=TESTIMONIALS.map(t=>`<figure class="card" style="margin:0"><blockquote style="margin:0 0 14px">“${t.q}”</blockquote><figcaption><b>${t.n}</b><br><small class="mute">${t.t}</small></figcaption></figure>`).join("");
 
 const f=$("#form"), msg=$("#msg");

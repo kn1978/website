@@ -25,9 +25,6 @@ const ALBUMS = [
  {cat:"Interiors", path:"interiors/album-1", title:"Luxury Residential Villa", city:"Bengaluru", desc:"Warm natural light and architectural symmetry."},
  {cat:"Interiors", path:"interiors/album-2", title:"Modern Corporate Workspace", city:"Hyderabad", desc:"Commercial interiors in calibrated wide angles."}
 ].map(a=>({...a, id:a.path.replace("/","-"), images: imgs(a.path)}));
+// Paste real Google reviews here, one per line: {q:"review text", n:"Reviewer name", t:"Wedding in Bengaluru"},
 const TESTIMONIALS = [
- {q:"Kannan caught every ritual and every tear without us noticing him. The album feels like our day.", n:"Anjali & Rohit", t:"Wedding in Kochi"},
- {q:"The interior shots made our villa look exactly as it feels: warm, calm, precise.", n:"Meera S.", t:"Residential Interior in Bengaluru"},
- {q:"Fast delivery, clean colour, and a team that understood a leadership summit.", n:"Vikram R.", t:"Corporate Event in Hyderabad"},
- {q:"Our daughter's first birthday, beautifully remembered. Relaxed and professional.", n:"Divya K.", t:"First Birthday in Chennai"}
 ];

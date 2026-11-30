@@ -208,21 +208,21 @@ const $ = s=>document.querySelector(s);
 document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
 
 const grid=$("#albums");
-grid.innerHTML=ALBUMS.map(a=>`<button class="album" data-id="${a.id}" data-cat="${a.cat}"><div class="im"><img loading="lazy" src="${a.images[0]}" alt="${a.title}"></div><div class="t"><h3>${a.title}</h3><small>${a.city}, ${a.images.length} photos</small><p class="mute">${a.desc}</p></div></button>`).join("");
+grid.innerHTML=ALBUMS.map(a=>`<button class="album" data-id="${a.id}" data-cat="${a.cat}"><div class="im"><img alt="${a.title}"></div><div class="t"><h3>${a.title}</h3><small>${a.city}, ${a.images.length} photos</small><p class="mute">${a.desc}</p></div></button>`).join("");
 $("#tabs").innerHTML=["All","Weddings","Events","Birthdays","Interiors"].map((c,i)=>`<button class="tab${i?"":" on"}" data-c="${c}">${c}</button>`).join("");
 $("#tabs").onclick=e=>{const c=e.target.dataset.c;if(!c)return;
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t===e.target));
  document.querySelectorAll(".album").forEach(a=>a.classList.toggle("hide",c!=="All"&&a.dataset.cat!==c))};
 
-// Auto-detect real photos: ./portfolio/<category>/<album>/01.webp ... 15.webp (also jpg/jpeg/png). Falls back to placeholders.
+// Auto-detect real photos in ./portfolio/<category>/<album>/NN.webp (01-15, gaps allowed; then tries jpg). Falls back to placeholders.
+const bust="?v="+Math.floor(Date.now()/600000);
 const probe=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=s});
-async function findLocal(a){const base=`./portfolio/${a.path}/`,n=i=>String(i).padStart(2,"0");let ext=null;
- for(const e of["webp","jpg","jpeg","png"])if(await probe(`${base}01.${e}`)){ext=e;break}
- if(!ext)return;
- const ok=await Promise.all(Array.from({length:15},(_,i)=>probe(`${base}${n(i+1)}.${ext}`)));
- const found=ok.map((v,i)=>v&&`${base}${n(i+1)}.${ext}`).filter(Boolean);
- if(!found.length)return;a.images=found;
- const c=document.querySelector(`.album[data-id="${a.id}"]`);c.querySelector("img").src=found[0];c.querySelector("small").textContent=`${a.city}, ${found.length} photos`}
+async function findLocal(a){const base=`./portfolio/${a.path}/`,n=i=>String(i).padStart(2,"0");let found=[];
+ for(const e of["webp","jpg"]){
+  const ok=await Promise.all(Array.from({length:15},(_,i)=>probe(`${base}${n(i+1)}.${e}${bust}`)));
+  found=ok.map((v,i)=>v&&`${base}${n(i+1)}.${e}${bust}`).filter(Boolean);if(found.length)break}
+ if(found.length)a.images=found;
+ const c=document.querySelector(`.album[data-id="${a.id}"]`);c.querySelector("img").src=a.images[0];c.querySelector("small").textContent=`${a.city}, ${a.images.length} photos`}
 ALBUMS.forEach(findLocal);
 
 const modal=$("#modal"), viewer=$("#viewer"); let cur=null, idx=0;
